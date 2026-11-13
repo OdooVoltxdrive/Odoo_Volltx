@@ -8,9 +8,9 @@
         <field name="arch" type="xml">
 
             <!-- 1. Ocultar el smart button nativo de Odoo -->
-            <xpath expr="//button[@name='open_assignation_logs']" position="attributes">
-                <attribute name="invisible"></attribute>
-            </xpath>
+            <!--xpath expr="//button[@name='open_assignation_logs']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath-->
 
             <!-- 2. Agregar nuestro nuevo Smart Button al inicio de la botonera -->
             <xpath expr="//button[@name='return_action_to_open']" position="before">
@@ -22,12 +22,12 @@
                 </button>
             </xpath>
 
-            <xpath expr="//field[@name='driver_id']" position="attributes">
-                <attribute name="invisible"></attribute>
+            <!--xpath expr="//field[@name='driver_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
             </xpath>
             <xpath expr="//field[@name='future_driver_id']" position="attributes">
-                <attribute name="invisible"></attribute>
-            </xpath>
+                <attribute name="invisible">1</attribute>
+            </xpath-->
 
             <!-- Mostramos nuestros campos propios de control de turnos -->
             <xpath expr="//field[@name='driver_id']" position="before">
