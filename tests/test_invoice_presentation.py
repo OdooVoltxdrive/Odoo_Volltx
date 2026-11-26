@@ -55,6 +55,7 @@ class InvoicePresentationTests(unittest.TestCase):
             week_of_year='Semana 45 - 2026', observation='voltx-payment:internal-reference',
         )
         self.record.name = 'voltx-payment:internal-id'
+        self.record._invoice_vehicle_note.side_effect = lambda: load_method('_invoice_vehicle_note')(self.record)
         self.record.with_context.return_value = self.record
 
     def generate(self):
@@ -105,6 +106,8 @@ class InvoicePresentationTests(unittest.TestCase):
         load_method('confirmar2', source)([invoice])
         payload = json.loads(http.post.call_args.kwargs['data'])
         self.assertEqual(payload['Note1'], 'TOYOTA/AB123CD/1HGCM82633A004352')
+        self.assertEqual(payload['FiscalRegistryCode'], 'V')
+        self.assertEqual(payload['FiscalRegistry'], '12345678')
         self.assertEqual(payload['Details'][0]['Description'], 'Arrendamiento')
         self.assertEqual(json.loads(invoice.json_enviado)['Note1'], payload['Note1'])
         invoice.action_post.assert_called_once_with()
